@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Checkout | Echoes of Era</title>
+
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            colors: {
+              cream: '#F5EFE6',
+              beige: '#E8DCC8',
+              brown: {
+                DEFAULT: '#4A3728',
+                soft: '#7A6552',
+              },
+              accent: '#A67C52',
+            },
+            fontFamily: {
+              sans: ['"DM Sans"', 'sans-serif'],
+              serif: ['"Fraunces"', '"Playfair Display"', 'serif'],
+            },
+          }
+        }
+      }
+    </script>
+    <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600&family=Playfair+Display:wght@500;600;700&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+    <link href="css/style.css" rel="stylesheet">
+</head>
+<body data-page="checkout" class="font-sans bg-cream text-brown antialiased min-h-screen flex flex-col">
+    <nav class="sticky top-0 z-40 bg-cream/95 border-b border-beige backdrop-blur-md">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-wrap items-center justify-between py-2.5 gap-y-2">
+
+                <a class="flex items-center" href="index.html">
+                    <img src="images/navbarlogo.png" alt="Echoes of Era" class="h-[55px] w-auto block">
+                </a>
+
+                <div class="flex items-center gap-4 lg:order-3">
+                    <div class="relative" id="searchDropdown">
+                        <button type="button" id="searchToggle" class="text-brown hover:text-accent flex items-center relative leading-none cursor-pointer" aria-label="Search" aria-expanded="false">
+                            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path stroke-linecap="round" d="m20 20-3.5-3.5"/></svg>
+                        </button>
+                        <div id="searchMenu" class="hidden absolute right-0 mt-3 w-72 bg-cream border border-beige rounded-md shadow-lg p-3 z-50">
+                            <form action="products.html" method="get" class="flex gap-2">
+                                <input class="flex-1 min-w-0 rounded border border-beige bg-white px-3 py-1.5 text-sm text-brown focus:outline-none focus:border-accent focus:ring-2 focus:ring-accent/20" type="search" name="q" placeholder="Search products...">
+                                <button class="px-3.5 py-1.5 rounded bg-brown border border-brown text-white text-sm font-medium hover:bg-accent hover:border-accent transition-colors" type="submit">Go</button>
+                            </form>
+                        </div>
+                    </div>
+
+                    <a href="login.html" id="accountLink" class="text-brown hover:text-accent flex items-center relative leading-none" aria-label="Account">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path stroke-linecap="round" d="M4 20c0-4 3.6-6 8-6s8 2 8 6"/></svg>
+                    </a>
+
+                    <a href="cart.html" class="text-brown hover:text-accent flex items-center relative leading-none" aria-label="Cart">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M6 7h12l1 13H5L6 7Z"/><path stroke-linecap="round" d="M9 7V6a3 3 0 0 1 6 0v1"/></svg>
+                        <span id="cartBadge" class="hidden absolute -top-2 -right-2.5 bg-accent text-white text-[0.65rem] font-bold rounded-full min-w-[17px] h-[17px] leading-[17px] text-center px-1">0</span>
+                    </a>
+
+                    <button id="navToggle" class="lg:hidden text-brown hover:text-accent leading-none p-1" type="button" aria-controls="mainNav" aria-expanded="false" aria-label="Toggle navigation">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" d="M4 7h16M4 12h16M4 17h16"/></svg>
+                    </button>
+                </div>
+
+                <div class="hidden w-full lg:flex lg:w-auto lg:order-2 lg:mx-auto" id="mainNav">
+                    <ul class="flex flex-col lg:flex-row lg:items-center gap-1 lg:gap-2 pt-2 pb-2 lg:py-0">
+                        <li>
+                            <a class="block px-3 py-2 text-[0.95rem] transition-colors text-brown hover:text-accent" href="index.html">Home</a>
+                        </li>
+
+                        <li class="relative group" id="catDropdown">
+                            <button type="button" id="catToggle" class="flex items-center justify-between w-full lg:w-auto gap-1 px-3 py-2 text-[0.95rem] transition-colors text-brown hover:text-accent" aria-expanded="false">
+                                <span>Categories</span>
+                                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="m6 9 6 6 6-6"/></svg>
+                            </button>
+                            <ul id="catMenu" class="hidden lg:group-hover:block lg:absolute lg:left-0 lg:top-full lg:min-w-[160px] bg-cream border border-beige rounded-md lg:shadow-md py-1.5 z-50">
+                                <li>
+                                    <a class="block px-4 py-2 text-sm text-brown hover:bg-beige transition-colors" href="tops.html">Blouses</a>
+                                </li>
+                                <li>
+                                    <a class="block px-4 py-2 text-sm text-brown hover:bg-beige transition-colors" href="bottoms.html">Skirts</a>
+                                </li>
+                            </ul>
+                        </li>
+
+                        <li>
+                            <a class="block px-3 py-2 text-[0.95rem] transition-colors text-brown hover:text-accent" href="products.html?sort=newest">All Products</a>
+                        </li>
+                    </ul>
+                </div>
+
+            </div>
+        </div>
+    </nav>
+
+    <main class="flex-1">
+        <section class="pt-14 pb-6">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <h1 class="text-3xl sm:text-4xl font-semibold text-brown">Checkout</h1>
+            </div>
+        </section>
+
+        <section class="pt-4 pb-20">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+
+                <div id="checkoutEmpty" class="hidden text-center py-12">
+                    <h2 class="text-2xl font-semibold text-brown mb-2">Tidak ada produk untuk di-checkout</h2>
+                    <p class="text-brown-soft mb-5">Pilih minimal satu produk di keranjang.</p>
+                    <a href="cart.html" class="inline-block px-6 py-2.5 rounded-md bg-brown border-[1.5px] border-brown text-white font-medium hover:bg-accent hover:border-accent transition-colors">Kembali ke Keranjang</a>
+                </div>
+
+                <form id="checkoutForm" class="needs-validation" novalidate>
+                    <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+
+                        <div class="lg:col-span-7 space-y-6">
+                            <div class="bg-white border border-beige rounded-md p-6 sm:p-8">
+                                <h2 class="text-xl font-semibold text-brown mb-4">Informasi Penerima</h2>
+                                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                                    <div class="md:col-span-2">
+                                        <label class="block text-sm font-medium text-brown mb-1.5" for="recName">Nama Penerima</label>
+                                        <input class="w-full rounded border border-beige bg-white px-3 py-2 text-brown focus:outline-none focus:border-accent focus:ring-2 focus:ring-accent/20" id="recName" name="recName" type="text" required>
+                                        <div class="invalid-feedback text-red-600 text-xs mt-1">Nama penerima wajib diisi.</div>
+                                    </div>
+                                    <div class="md:col-span-2">
+                                        <label class="block text-sm font-medium text-brown mb-1.5" for="phone">Nomor Telepon</label>
+                                        <input class="w-full rounded border border-beige bg-white px-3 py-2 text-brown focus:outline-none focus:border-accent focus:ring-2 focus:ring-accent/20" id="phone" name="phone" type="tel" pattern="^(\+62|62|0)8[0-9]{8,12}$" placeholder="08xxxxxxxxxx" required>
+                                        <div class="invalid-feedback text-red-600 text-xs mt-1">Masukkan nomor HP yang valid (08xx...).</div>
+                                    </div>
+                                    <div class="md:col-span-2">
+                                        <label class="block text-sm font-medium text-brown mb-1.5" for="address">Alamat Lengkap</label>
+                                        <textarea class="w-full rounded border border-beige bg-white px-3 py-2 text-brown focus:outline-none focus:border-accent focus:ring-2 focus:ring-accent/20" id="address" name="address" rows="2" required></textarea>
+                                        <div class="invalid-feedback text-red-600 text-xs mt-1">Alamat wajib diisi.</div>
+                                    </div>
+                                    <div>
+                                        <label class="block text-sm font-medium text-brown mb-1.5" for="province">Provinsi</label>
+                                        <select class="w-full rounded border border-beige bg-white px-3 py-2 text-brown focus:outline-none focus:border-accent focus:ring-2 focus:ring-accent/20" id="province" name="province" required></select>
+                                        <div class="invalid-feedback text-red-600 text-xs mt-1">Pilih provinsi.</div>
+                                    </div>
+                                    <div>
+                                        <label class="block text-sm font-medium text-brown mb-1.5" for="city">Kota/Kabupaten</label>
+                                        <input class="w-full rounded border border-beige bg-white px-3 py-2 text-brown focus:outline-none focus:border-accent focus:ring-2 focus:ring-accent/20" id="city" name="city" type="text" required>
+                                        <div class="invalid-feedback text-red-600 text-xs mt-1">Wajib diisi.</div>
+                                    </div>
+                                    <div>
+                                        <label class="block text-sm font-medium text-brown mb-1.5" for="district">Kecamatan</label>
+                                        <input class="w-full rounded border border-beige bg-white px-3 py-2 text-brown focus:outline-none focus:border-accent focus:ring-2 focus:ring-accent/20" id="district" name="district" type="text" required>
+                                        <div class="invalid-feedback text-red-600 text-xs mt-1">Wajib diisi.</div>
+                                    </div>
+                                    <div>
+                                        <label class="block text-sm font-medium text-brown mb-1.5" for="postal">Kode Pos</label>
+                                        <input class="w-full rounded border border-beige bg-white px-3 py-2 text-brown focus:outline-none focus:border-accent focus:ring-2 focus:ring-accent/20" id="postal" name="postal" type="text" inputmode="numeric" pattern="[0-9]{5}" required>
+                                        <div class="invalid-feedback text-red-600 text-xs mt-1">Kode pos 5 digit.</div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="bg-white border border-beige rounded-md p-6 sm:p-8">
+                                <h2 class="text-xl font-semibold text-brown mb-4">Metode Pengiriman</h2>
+
+                                <label class="flex items-center gap-3 mb-2.5 cursor-pointer" for="ship0">
+                                    <input class="w-4 h-4 accent-brown" type="radio" name="shipping" id="ship0" value="JNE" required>
+                                    <span class="flex-1 flex justify-between text-sm">
+                                        <span>JNE</span><span class="text-brown-soft">Rp 8.000</span>
+                                    </span>
+                                </label>
+
+                                <label class="flex items-center gap-3 mb-2.5 cursor-pointer" for="ship1">
+                                    <input class="w-4 h-4 accent-brown" type="radio" name="shipping" id="ship1" value="J&amp;T" required>
+                                    <span class="flex-1 flex justify-between text-sm">
+                                        <span>J&amp;T</span><span class="text-brown-soft">Rp 10.000</span>
+                                    </span>
+                                </label>
+
+                                <label class="flex items-center gap-3 mb-2 cursor-pointer" for="ship2">
+                                    <input class="w-4 h-4 accent-brown" type="radio" name="shipping" id="ship2" value="SiCepat" required>
+                                    <span class="flex-1 flex justify-between text-sm">
+                                        <span>SiCepat</span><span class="text-brown-soft">Rp 6.000</span>
+                                    </span>
+                                </label>
+
+                                <div id="shipError" class="text-red-600 text-xs mt-1 hidden">Pilih jasa pengiriman.</div>
+                            </div>
+
+                            <div class="bg-white border border-beige rounded-md p-6 sm:p-8">
+                                <h2 class="text-xl font-semibold text-brown mb-4">Metode Pembayaran</h2>
+
+                                <label class="flex items-center gap-3 mb-2.5 cursor-pointer text-sm" for="payQris">
+                                    <input class="w-4 h-4 accent-brown" type="radio" name="payment" id="payQris" value="QRIS" required>
+                                    <span>QRIS (semua bank &amp; e-wallet)</span>
+                                </label>
+
+                                <label class="flex items-center gap-3 mb-2 cursor-pointer text-sm" for="payEwallet">
+                                    <input class="w-4 h-4 accent-brown" type="radio" name="payment" id="payEwallet" value="E-Wallet" required>
+                                    <span>E-Wallet (DANA / GoPay / ShopeePay)</span>
+                                </label>
+
+                                <div id="payError" class="text-red-600 text-xs mt-1 hidden">Pilih metode pembayaran.</div>
+
+                                <div id="qrisBox" class="bg-cream border border-dashed border-accent rounded-md p-4 mt-4 text-center hidden">
+                                    <img src="images/qriss.png" class="max-w-[200px] mx-auto border-4 border-white" alt="QRIS Echoes of Era">
+                                    <p class="text-xs mt-2 mb-0">Scan dengan aplikasi bank atau e-wallet apa pun, lalu simpan bukti pembayaran.</p>
+                                </div>
+
+                                <div id="ewalletBox" class="bg-cream border border-dashed border-accent rounded-md p-4 mt-4 hidden">
+                                    <label class="block text-sm font-medium text-brown mb-1.5" for="ewalletSelect">Pilih E-Wallet</label>
+                                    <select id="ewalletSelect" class="w-full rounded border border-beige bg-white px-3 py-2 text-brown focus:outline-none focus:border-accent focus:ring-2 focus:ring-accent/20">
+                                        <option value="">Pilih e-wallet</option>
+                                        <option value="DANA">DANA</option>
+                                        <option value="GoPay">GoPay</option>
+                                        <option value="ShopeePay">ShopeePay</option>
+                                    </select>
+                                    <div class="invalid-feedback text-red-600 text-xs mt-1">Pilih e-wallet terlebih dahulu.</div>
+                                    <p id="ewalletInfo" class="text-xs mt-2 mb-0"></p>
+                                </div>
+                            </div>
+
+                        </div>
+
+                        <div class="lg:col-span-5">
+                            <div class="bg-white border border-beige rounded-md p-6 sm:p-8 lg:sticky lg:top-[90px]">
+                                <h2 class="text-xl font-semibold text-brown mb-4">Ringkasan Pesanan</h2>
+                                <div id="orderSummary"></div>
+                                <button type="submit" class="w-full mt-4 py-2.5 px-4 rounded-md bg-brown border-[1.5px] border-brown text-white font-medium hover:bg-accent hover:border-accent transition-colors">Place Order</button>
+                            </div>
+                        </div>
+
+                    </div>
+                </form>
+
+            </div>
+        </section>
+    </main>
+
+    <footer class="bg-brown text-beige pt-16 pb-6 mt-auto">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+
+            <div class="grid grid-cols-2 lg:grid-cols-12 gap-8">
+
+                <div class="col-span-2 lg:col-span-4">
+                    <a href="index.html" class="inline-flex items-center gap-2 no-underline mb-3">
+                        <img src="images/footerlogo.png" alt="Echoes of Era" class="h-[65px] w-auto object-contain">
+                    </a>
+                    <p class="mb-0"></p>
+                </div>
+
+                <div class="col-span-1 lg:col-span-3">
+                    <h5 class="text-white text-lg font-semibold mb-3">Navigate</h5>
+                    <ul class="space-y-1.5 text-sm">
+                        <li><a href="index.html" class="text-beige hover:text-white hover:underline">Home</a></li>
+                        <li><a href="products.html?sort=newest" class="text-beige hover:text-white hover:underline">All Products</a></li>
+                        <li><a href="tops.html" class="text-beige hover:text-white hover:underline">Blouses</a></li>
+                        <li><a href="bottoms.html" class="text-beige hover:text-white hover:underline">Skirts</a></li>
+                        <li><a href="cart.html" class="text-beige hover:text-white hover:underline">Cart</a></li>
+                    </ul>
+                </div>
+
+                <div class="col-span-1 lg:col-span-3">
+                    <h5 class="text-white text-lg font-semibold mb-3">Contact</h5>
+                    <ul class="space-y-1.5 text-sm">
+                        <li>
+                            <a href="https://www.instagram.com/echoes2wear" target="_blank" rel="noopener" class="text-beige hover:text-white hover:underline inline-flex items-center gap-2">
+                                <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg><span>@echoes2wear</span>
+                            </a>
+                        </li>
+                        <li>
+                            <a href="https://wa.me/6283108147890" target="_blank" rel="noopener" class="text-beige hover:text-white inline-flex items-center gap-2">
+                                <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="currentColor"  aria-hidden="true"><path d="M12.04 2C6.58 2 2.14 6.44 2.14 11.9c0 1.75.46 3.46 1.33 4.97L2 22l5.25-1.38a9.9 9.9 0 0 0 4.79 1.22h.01c5.46 0 9.9-4.44 9.9-9.9A9.84 9.84 0 0 0 19.05 4.9 9.84 9.84 0 0 0 12.04 2zm0 18.16h-.01a8.2 8.2 0 0 1-4.18-1.14l-.3-.18-3.12.82.83-3.04-.2-.31a8.2 8.2 0 1 1 6.98 3.85zm4.5-6.14c-.25-.13-1.47-.73-1.7-.81-.23-.08-.4-.13-.56.13-.17.25-.65.81-.8.98-.15.17-.3.19-.55.06-.25-.13-1.05-.39-2-1.23-.74-.66-1.24-1.47-1.39-1.72-.15-.25-.02-.39.11-.52.11-.11.25-.3.38-.45.13-.15.17-.25.25-.42.08-.17.04-.31-.02-.44-.06-.13-.56-1.35-.77-1.85-.2-.49-.41-.42-.56-.43h-.48c-.17 0-.44.06-.67.31-.23.25-.88.86-.88 2.08s.9 2.41 1.03 2.58c.13.17 1.77 2.7 4.28 3.78.6.26 1.07.41 1.43.53.6.19 1.15.16 1.58.1.48-.07 1.47-.6 1.68-1.18.21-.58.21-1.08.15-1.18-.06-.1-.23-.17-.48-.3z"/></svg><span>+62 831-0814-7890</span>
+                            </a>
+                        </li>
+                    </ul>
+                </div>
+
+                <div class="col-span-2 lg:col-span-2">
+                    <h5 class="text-white text-lg font-semibold mb-3">Marketplace</h5>
+                    <ul class="space-y-1.5 text-sm">
+                        <li>
+                            <a href="https://shopee.co.id/echoes2wear" target="_blank" rel="noopener" class="text-beige hover:text-white hover:underline inline-flex items-center gap-2">
+                                <svg class="w-4 h-4 shrink-0" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6a3 3 0 0 1 6 0v1h3.2a1 1 0 0 1 1 .9l1 12A1 1 0 0 1 19.2 21H4.8a1 1 0 0 1-1-1.1l1-12a1 1 0 0 1 1-.9H9V6Zm2 1h2V6a1 1 0 1 0-2 0v1Z"/></svg><span>Shopee</span>
+                            </a>
+                        </li>
+                    </ul>
+                </div>
+
+            </div>
+
+            <div class="border-t border-beige/25 mt-8 pt-5 text-center text-sm">
+                &copy; 2026 Echoes of Era. All rights reserved.
+            </div>
+
+        </div>
+    </footer>
+
+    <script src="js/products.js"></script>
+    <script src="js/script.js"></script>
+</body>
+</html>
